@@ -398,6 +398,7 @@
     --portfolio-page-gutter: clamp(20px, 4vw, 40px);
     --portfolio-max-width: 1140px;
     --portfolio-card-width: 344px;
+    --portfolio-card-height: 640px;
     --portfolio-shell-gap: clamp(40px, 5.4vw, 100px);
     --portfolio-section-gap: clamp(76px, 8.2vw, 132px);
     --portfolio-content-narrow: 720px;
@@ -419,6 +420,7 @@
     --portfolio-nav-radius: 8px;
     --portfolio-nav-link-size: 48px;
     --portfolio-sticky-top: 40px;
+    --portfolio-footer-slack: 30px;
     --portfolio-map-height: clamp(220px, 19vw, 240px);
     --portfolio-map-radius: 8px;
     --portfolio-control-radius: 8px;

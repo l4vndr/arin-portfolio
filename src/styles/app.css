@@ -74,13 +74,16 @@ a:focus-visible {
    --------------------------------------------------------------------------- */
 
 .site-nav {
-  position: relative;
+  position: absolute;
+  top: 24px;
+  left: 50%;
   width: fit-content;
-  margin: 24px auto 0;
+  margin: 0;
   padding: 4px 7px;
   border: var(--portfolio-hairline) solid var(--portfolio-nav-border);
   border-radius: var(--portfolio-nav-radius);
   background-color: var(--portfolio-nav-bg);
+  transform: translateX(-50%);
 }
 
 .site-nav__list {
@@ -202,6 +205,23 @@ a:focus-visible {
 .site-footer {
   padding: 0 var(--portfolio-page-gutter) clamp(28px, 4vw, 44px);
   text-align: center;
+}
+
+/* On desktop the sticky profile card stops at the bottom of the shell content
+   (the contact form). Reserve enough footer height that, at the end of the
+   scroll, the form bottom is never below the card's sticky bottom, so the two
+   always finish on the same horizontal line. The extra slack lets the aligned
+   pair travel together during the final stretch of the footer transition. */
+@media (min-width: 1080px) {
+  .site-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: calc(
+      100vh - var(--portfolio-sticky-top) - var(--portfolio-card-height) -
+        var(--portfolio-main-bottom) + var(--portfolio-footer-slack)
+    );
+  }
 }
 
 .site-footer__text {
@@ -340,7 +360,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 640px;
+  min-height: var(--portfolio-card-height);
   max-width: none;
   margin: 0;
   padding: var(--portfolio-card-pad-top) var(--portfolio-card-pad-x)
