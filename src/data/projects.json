@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "lfr-lms",
+    "title": "Line Follower and Maze Solver Robot",
+    "status": "Live",
+    "description": "High speed line follower and maze solver bot built for competitions, having won at national level",
+    "url": "https://github.com/l4vndr/C-Bot",
+    "image": "/assets/projects/i2c-bot.webp",
+    "imageAlt": "Line follower and maze solver robot on a competition track",
+    "createdAt": "2024-09-26"
+  },
+  {
+    "slug": "vision-park",
+    "title": "Vision Park",
+    "status": "Live",
+    "description": "Free parking space locator with 50+ daily users on college campus",
+    "url": "https://github.com/moquaddaswaris/smart-parking-system",
+    "image": "/assets/projects/visionpark.webp",
+    "imageAlt": "Parking lot with detected cars highlighted by the Vision Park system",
+    "createdAt": "2024-09-26"
+  },
+  {
+    "slug": "autonomous-drone-simulation",
+    "title": "Autonomous Drone Simulation",
+    "status": "Live",
+    "description": "Simulates a drone reconnaissance mission in a disaster struck area",
+    "url": "https://github.com/l4vndr",
+    "image": "/assets/optimized/drone.webp",
+    "imageAlt": "Quadcopter drone in a Gazebo simulation",
+    "createdAt": "2026-05-10"
+  }
+]

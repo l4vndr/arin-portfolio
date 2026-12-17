@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "ros2",
+    "title": "ROS 2",
+    "status": "Live",
+    "description": "Robotics Middleware",
+    "url": "https://www.ros.org/",
+    "logo": "/assets/optimized/ros2.webp",
+    "logoAlt": "ROS 2 logo"
+  },
+  {
+    "slug": "gazebo",
+    "title": "Gazebo",
+    "status": "Live",
+    "description": "Full Robotics Simulator",
+    "url": "https://gazebosim.org/home",
+    "logo": "/assets/optimized/gazebo.webp",
+    "logoAlt": "Gazebo logo"
+  },
+  {
+    "slug": "px4",
+    "title": "PX4",
+    "status": "Live",
+    "description": "Flight Control Software Stack",
+    "url": "https://px4.io/",
+    "logo": "/assets/optimized/px4.webp",
+    "logoAlt": "PX4 Autopilot logo"
+  },
+  {
+    "slug": "opencv",
+    "title": "OpenCV",
+    "status": "Live",
+    "description": "Computer Vision Framework",
+    "url": "https://opencv.org/",
+    "logo": "/assets/optimized/opencv.webp",
+    "logoAlt": "OpenCV logo"
+  },
+  {
+    "slug": "mujoco",
+    "title": "MuJoCo",
+    "status": "Live",
+    "description": "Physics Engine",
+    "url": "https://mujoco.org/",
+    "logo": "/assets/optimized/mujoco.webp",
+    "logoAlt": "MuJoCo logo"
+  },
+  {
+    "slug": "onshape",
+    "title": "Onshape",
+    "status": "Live",
+    "description": "Parametric CAD Tool",
+    "url": "https://onshape.com/en/",
+    "logo": "/assets/optimized/onshape.webp",
+    "logoAlt": "Onshape logo"
+  },
+  {
+    "slug": "rviz2",
+    "title": "RViz2",
+    "status": "Live",
+    "description": "3D visualization Tool",
+    "url": "https://github.com/ros2/rviz",
+    "logo": "/assets/optimized/rviz2.webp",
+    "logoAlt": "RViz2 logo"
+  },
+  {
+    "slug": "freertos",
+    "title": "FreeRTOS",
+    "status": "Live",
+    "description": "Real Time OS",
+    "url": "https://freertos.org/",
+    "logo": "/assets/optimized/freertos.webp",
+    "logoAlt": "FreeRTOS logo"
+  }
+]
