@@ -37,12 +37,12 @@ export const profile = {
     "Hi, I'm Arin! I'm a third-year B.Tech student pursuing Information Technology at Rajiv Gandhi Institute of Petroleum Technology (RGIPT). I aspire to be a Robotics (maybe software) Engineer.",
   heroFollowUp:
     'I have built robots that have won at national competitions and projects that are being actively used to improve quality of life at my institute campus!',
-  email: 'arin@example.com',
+  email: 'arinkumar10@outlook.com',
   links: {
     resume: '/resume.pdf',
     github: 'https://github.com/l4vndr',
-    linkedin: 'https://www.linkedin.com/in/arin-kumar/',
-    email: 'mailto:arin@example.com',
+    linkedin: 'https://www.linkedin.com/in/arinkumar/',
+    email: 'mailto:arinkumar10@outlook.com',
   },
   location: {
     label: 'Lucknow, Uttar Pradesh, India',

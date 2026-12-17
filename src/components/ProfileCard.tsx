@@ -13,7 +13,7 @@ interface ProfileAction {
 }
 
 const actions: ProfileAction[] = [
-  {label: 'Resume', href: profile.links.resume, icon: 'file-text'},
+  {label: 'Resume', href: profile.links.resume, icon: 'file-text', isExternal: true},
   {label: 'GitHub', href: profile.links.github, icon: 'github', isExternal: true},
   {
     label: 'LinkedIn',
