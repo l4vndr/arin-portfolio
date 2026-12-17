@@ -218,6 +218,32 @@ a:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
+   Scroll reveal
+   --------------------------------------------------------------------------- */
+
+.reveal--pending {
+  opacity: 0;
+  transform: translateY(var(--portfolio-reveal-distance));
+}
+
+.reveal--pending.reveal--visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--portfolio-reveal-duration) var(--portfolio-reveal-ease),
+    transform var(--portfolio-reveal-duration) var(--portfolio-reveal-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal--pending,
+  .reveal--pending.reveal--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Profile card
    --------------------------------------------------------------------------- */
 
