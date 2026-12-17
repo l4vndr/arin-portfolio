@@ -1,4 +1,5 @@
 import {Text} from '@astryxdesign/core/Text';
+import {SpringLink} from './SpringLink';
 import type {Tool} from '../data/site';
 
 interface ToolGridProps {
@@ -10,8 +11,8 @@ export function ToolGrid({items}: ToolGridProps) {
     <ul className="tool-grid">
       {items.map(tool => (
         <li key={tool.slug} className="tool-grid__item">
-          <a
-            className="tool-card"
+          <SpringLink
+            className="tool-card spring-link"
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer">
@@ -35,7 +36,7 @@ export function ToolGrid({items}: ToolGridProps) {
             <Text as="span" className="visually-hidden">
               (opens in a new tab)
             </Text>
-          </a>
+          </SpringLink>
         </li>
       ))}
     </ul>

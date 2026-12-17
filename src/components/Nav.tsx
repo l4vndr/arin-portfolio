@@ -1,12 +1,16 @@
 import {NavLink} from 'react-router-dom';
-import {Folder, House, Wrench} from 'lucide-react';
-import {Icon} from '@astryxdesign/core/Icon';
 import {Tooltip} from '@astryxdesign/core/Tooltip';
+import {FeatherIcon, type FeatherIconName} from './FeatherIcon';
 
-const navItems = [
-  {to: '/', label: 'Home', icon: House, end: true},
-  {to: '/projects', label: 'Projects', icon: Folder, end: false},
-  {to: '/tools', label: 'Tools', icon: Wrench, end: false},
+const navItems: Array<{
+  to: string;
+  label: string;
+  icon: FeatherIconName;
+  end: boolean;
+}> = [
+  {to: '/', label: 'Home', icon: 'home', end: true},
+  {to: '/projects', label: 'Projects', icon: 'folder', end: false},
+  {to: '/tools', label: 'Tools', icon: 'tool', end: false},
 ];
 
 export function Nav() {
@@ -23,7 +27,7 @@ export function Nav() {
                 className={({isActive}) =>
                   `site-nav__link${isActive ? ' is-active' : ''}`
                 }>
-                <Icon icon={item.icon} size="sm" />
+                <FeatherIcon name={item.icon} className="site-nav__icon" />
               </NavLink>
             </Tooltip>
           </li>

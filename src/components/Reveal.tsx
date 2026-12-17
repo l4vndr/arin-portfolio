@@ -14,9 +14,8 @@ type RevealProps = {
 } & Omit<ComponentPropsWithoutRef<'section'>, 'as' | 'className' | 'children'>;
 
 /**
- * Fades a below-the-fold block in once as it scrolls into view and keeps it
- * visible afterwards. Anything already in the first viewport is shown
- * immediately, and reduced-motion users skip the effect entirely.
+ * Fades and slides a section in once it is at least half visible, then keeps
+ * it visible afterwards. Reduced-motion users skip the effect entirely.
  */
 export function Reveal({
   as = 'section',
@@ -33,13 +32,8 @@ export function Reveal({
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    const rect = element.getBoundingClientRect();
-    const viewportHeight =
-      window.innerHeight || document.documentElement.clientHeight;
-    const isInFirstViewport =
-      rect.top < viewportHeight * 0.94 && rect.bottom > 0;
 
-    if (prefersReducedMotion || isInFirstViewport) {
+    if (prefersReducedMotion) {
       element.classList.add('reveal--visible');
       return;
     }
@@ -55,7 +49,7 @@ export function Reveal({
           }
         }
       },
-      {threshold: 0.08, rootMargin: '0px 0px -6% 0px'},
+      {threshold: 0.5},
     );
 
     observer.observe(element);

@@ -74,18 +74,13 @@ a:focus-visible {
    --------------------------------------------------------------------------- */
 
 .site-nav {
-  position: fixed;
-  top: 18px;
-  left: 50%;
-  z-index: 1000;
-  transform: translateX(-50%);
+  position: relative;
+  width: fit-content;
+  margin: 24px auto 0;
   padding: 4px 7px;
   border: var(--portfolio-hairline) solid var(--portfolio-nav-border);
   border-radius: 16px;
   background-color: var(--portfolio-nav-bg);
-  box-shadow: var(--portfolio-nav-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 .site-nav__list {
@@ -104,22 +99,20 @@ a:focus-visible {
   width: 42px;
   height: 40px;
   border-radius: 12px;
-  color: var(--portfolio-muted);
   text-decoration: none;
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
 }
 
-.site-nav__link svg {
+.site-nav__icon {
+  display: block;
   width: 19px;
   height: 19px;
+  filter: brightness(0) invert(1);
+  opacity: 0.68;
+  transition: opacity var(--duration-medium) var(--ease-standard);
 }
 
-.site-nav__link:hover,
-.site-nav__link.is-active {
-  color: var(--portfolio-text);
-  background-color: var(--portfolio-nav-active);
+.site-nav__link.is-active .site-nav__icon {
+  opacity: 1;
 }
 
 .site-nav__link:focus-visible {
@@ -129,7 +122,6 @@ a:focus-visible {
 
 @media (min-width: 1080px) {
   .site-nav {
-    top: var(--portfolio-nav-top);
     padding: 3px 8px;
     border-radius: 16px;
   }
@@ -144,7 +136,7 @@ a:focus-visible {
     border-radius: 12px;
   }
 
-  .site-nav__link svg {
+  .site-nav__icon {
     width: 20px;
     height: 20px;
   }
@@ -171,6 +163,8 @@ a:focus-visible {
   display: flex;
   justify-content: center;
   width: 100%;
+  animation: portfolio-enter var(--portfolio-reveal-duration)
+    var(--portfolio-reveal-ease) both;
 }
 
 .shell__content {
@@ -295,20 +289,37 @@ a:focus-visible {
    Scroll reveal
    --------------------------------------------------------------------------- */
 
+@keyframes portfolio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .reveal--pending {
   opacity: 0;
-  transform: translateY(var(--portfolio-reveal-distance));
+  transform: translateY(-20px);
 }
 
 .reveal--pending.reveal--visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
   transition:
     opacity var(--portfolio-reveal-duration) var(--portfolio-reveal-ease),
     transform var(--portfolio-reveal-duration) var(--portfolio-reveal-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .shell__aside,
+  .hero {
+    animation: none;
+  }
+
   .reveal--pending,
   .reveal--pending.reveal--visible {
     opacity: 1;
@@ -327,7 +338,9 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
+  min-height: 640px;
   max-width: none;
   margin: 0;
   padding: var(--portfolio-card-pad-top) var(--portfolio-card-pad-x)
@@ -339,19 +352,6 @@ a:focus-visible {
   box-shadow: var(--portfolio-card-shadow);
   color: var(--portfolio-card-ink);
   text-align: center;
-}
-
-.profile-card__arc-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 344px;
-  max-width: 100%;
-  height: auto;
-  overflow: visible;
-  color: var(--portfolio-accent);
-  pointer-events: none;
 }
 
 .profile-card__photo {
@@ -369,10 +369,10 @@ a:focus-visible {
 }
 
 .profile-card__name {
-  order: 3;
+  order: 2;
   position: relative;
   z-index: 1;
-  margin: 30px 0 0;
+  margin: 0;
   font-family: var(--font-family-heading);
   font-weight: 900;
   font-size: clamp(2rem, 4.9vw, 3.2rem);
@@ -381,36 +381,12 @@ a:focus-visible {
   color: var(--portfolio-card-ink);
 }
 
-.profile-card__flame {
-  order: 2;
-  position: relative;
-  z-index: 2;
-  display: block;
-  flex: none;
-  align-self: flex-start;
-  width: 344px;
-  max-width: calc(100% + 2 * var(--portfolio-card-pad-x));
-  height: auto;
-  margin: -80px 0 0 calc(-1 * var(--portfolio-card-pad-x));
-  overflow: visible;
-  color: var(--portfolio-accent);
-  pointer-events: none;
-}
-
-.profile-card__flame-icon {
-  fill: none;
-  stroke: var(--portfolio-card);
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .profile-card__bio {
-  order: 4;
+  order: 3;
   position: relative;
   z-index: 1;
   max-width: 300px;
-  margin: 12px 0 0;
+  margin: 0;
   font-size: clamp(1.02rem, 2vw, 1.35rem);
   font-weight: 600;
   line-height: 1.38;
@@ -419,14 +395,14 @@ a:focus-visible {
 }
 
 .profile-card__actions {
-  order: 5;
+  order: 4;
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: clamp(26px, 4vw, 40px);
-  margin-top: clamp(24px, 3vw, 32px);
+  margin-top: 0;
 }
 
 .profile-card__action,
@@ -448,9 +424,23 @@ a:focus-visible {
     transform var(--duration-fast) var(--ease-standard);
 }
 
-.profile-card__actions svg {
-  width: 25px;
-  height: 25px;
+.profile-card__actions .profile-card__icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  font-style: normal;
+  -webkit-mask-image: var(--feather-icon-mask);
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: var(--feather-icon-mask);
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
 .profile-card__action:hover,
@@ -467,30 +457,20 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* Tablet / mobile card: landscape photo, flame badge over its lower-left */
+/* Tablet and phone cards use a landscape photo with even vertical spacing. */
 @media (max-width: 1079px) {
   .profile-card {
+    min-height: 540px;
     --portfolio-card-pad-x: clamp(36px, 6.5vw, 56px);
     --portfolio-card-pad-top: clamp(30px, 5vw, 44px);
     --portfolio-card-pad-bottom: clamp(30px, 4vw, 38px);
   }
-
-  .profile-card__arc-top {
-    width: min(440px, 100%);
-  }
-
-  .profile-card__name {
-    margin-top: 30px;
-  }
-
-  .profile-card__bio {
-    margin-top: 12px;
-  }
 }
 
-/* Phone card: near full-width photo, smaller badge arc hugging its lower-left */
+/* Phone card: near full-width photo with compact typography. */
 @media (max-width: 600px) {
   .profile-card {
+    min-height: 460px;
     --portfolio-card-pad-x: 22px;
     --portfolio-card-pad-top: 22px;
     --portfolio-card-pad-bottom: 30px;
@@ -500,34 +480,21 @@ a:focus-visible {
     width: 100%;
   }
 
-  .profile-card__flame {
-    width: 240px;
-    margin: -50px 0 0 calc(-1 * var(--portfolio-card-pad-x) - 12px);
-  }
-
   .profile-card__name {
-    margin-top: 6px;
     font-size: 2.25rem;
   }
 
   .profile-card__bio {
     max-width: 282px;
-    margin-top: 10px;
     font-size: 1.0625rem;
   }
 
   .profile-card__actions {
     gap: 32px;
-    margin-top: 26px;
-  }
-
-  .profile-card__actions svg {
-    width: 26px;
-    height: 26px;
   }
 }
 
-/* Desktop card: portrait photo, flame badge below the name */
+/* Desktop card: portrait photo and evenly distributed profile details. */
 @media (min-width: 1080px) {
   .profile-card {
     padding: var(--portfolio-card-pad-top) var(--portfolio-card-pad-x)
@@ -542,25 +509,16 @@ a:focus-visible {
 
   .profile-card__name {
     order: 2;
-    margin-top: 20px;
     font-size: var(--portfolio-card-name-size);
   }
 
-  .profile-card__flame {
-    order: 3;
-    width: 344px;
-    margin: 2px 0 0 calc(-1 * var(--portfolio-card-pad-x));
-  }
-
   .profile-card__bio {
-    margin: 4px 0 0;
     font-size: 1.0625rem;
     line-height: 1.32;
   }
 
   .profile-card__actions {
     gap: var(--portfolio-card-actions-gap);
-    margin-top: 32px;
   }
 
   .profile-card__action,
@@ -571,10 +529,6 @@ a:focus-visible {
     height: 26px;
   }
 
-  .profile-card__actions svg {
-    width: 23px;
-    height: 23px;
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -587,6 +541,9 @@ a:focus-visible {
   align-items: center;
   width: 100%;
   text-align: center;
+  animation: portfolio-enter var(--portfolio-reveal-duration)
+    var(--portfolio-reveal-ease) both;
+  animation-delay: 200ms;
 }
 
 .hero .display-heading--hero {
@@ -667,6 +624,13 @@ a:focus-visible {
   font-family: var(--font-family-body);
 }
 
+.map-panel__icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  filter: brightness(0) invert(1);
+}
+
 .map-panel__open {
   position: absolute;
   top: 12px;
@@ -727,6 +691,7 @@ a:focus-visible {
   border-bottom: var(--portfolio-hairline) solid var(--portfolio-border);
   background-color: transparent;
   color: var(--portfolio-text);
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
 .map-panel .maplibregl-ctrl-group button:last-child {
@@ -779,6 +744,23 @@ a:focus-visible {
    Projects
    --------------------------------------------------------------------------- */
 
+.spring-link {
+  position: relative;
+  isolation: isolate;
+  --hover-progress: 0;
+}
+
+.spring-link::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--portfolio-hover-card-inset);
+  border-radius: var(--radius-element);
+  background-color: var(--portfolio-hover-highlight);
+  opacity: var(--hover-progress);
+  pointer-events: none;
+  content: '';
+}
+
 .project-list {
   display: flex;
   flex-direction: column;
@@ -805,9 +787,6 @@ a:focus-visible {
   object-fit: cover;
   border-radius: 14px;
   background-color: var(--portfolio-surface);
-  transition:
-    transform var(--duration-medium) var(--ease-standard),
-    filter var(--duration-medium) var(--ease-standard);
 }
 
 .project-row__body {
@@ -823,7 +802,6 @@ a:focus-visible {
   line-height: 1.3;
   letter-spacing: -0.012em;
   color: var(--portfolio-text);
-  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .project-row__desc {
@@ -837,25 +815,20 @@ a:focus-visible {
 
 .project-row__arrow {
   display: none;
+  width: 20px;
+  height: 20px;
   margin-top: 4px;
-  color: var(--portfolio-accent);
-  transition: transform var(--duration-fast) var(--ease-standard);
-}
-
-.project-row:hover .project-row__thumb,
-.project-row:focus-visible .project-row__thumb {
-  transform: scale(1.045);
-  filter: brightness(1.06);
-}
-
-.project-row:hover .project-row__title,
-.project-row:focus-visible .project-row__title {
-  color: var(--portfolio-accent);
-}
-
-.project-row:hover .project-row__arrow,
-.project-row:focus-visible .project-row__arrow {
-  transform: translate(3px, -3px);
+  background-color: var(--portfolio-accent);
+  -webkit-mask-image: var(--feather-icon-mask);
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: var(--feather-icon-mask);
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transform: translate(var(--spring-x, 0px), var(--spring-y, 0px));
 }
 
 .project-row:focus-visible {
@@ -948,7 +921,6 @@ a:focus-visible {
   height: 58px;
   object-fit: cover;
   border-radius: 9px;
-  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .tool-card__body {
@@ -964,7 +936,6 @@ a:focus-visible {
   line-height: 1.25;
   letter-spacing: -0.012em;
   color: var(--portfolio-text);
-  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .tool-card__desc {
@@ -973,16 +944,6 @@ a:focus-visible {
   font-size: 1rem;
   line-height: 1.38;
   color: var(--portfolio-description);
-}
-
-.tool-card:hover .tool-card__logo,
-.tool-card:focus-visible .tool-card__logo {
-  transform: scale(1.05);
-}
-
-.tool-card:hover .tool-card__title,
-.tool-card:focus-visible .tool-card__title {
-  color: var(--portfolio-accent);
 }
 
 .tool-card:focus-visible {
@@ -1082,6 +1043,9 @@ a:focus-visible {
   border-radius: var(--portfolio-control-radius);
   background-color: var(--portfolio-input);
   box-shadow: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    outline-color var(--duration-fast) var(--ease-standard);
 }
 
 .contact-form__control input,
@@ -1137,6 +1101,7 @@ a:focus-visible {
   color: var(--portfolio-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .text-link:hover {

@@ -34,7 +34,7 @@ export const portfolioTheme = defineTheme({
 
   radius: {base: 8, multiplier: 1.5},
 
-  motion: {fast: 160, medium: 320, slow: 650, ratio: 0.75},
+  motion: {fast: 260, medium: 430, slow: 850, ratio: 0.75},
 
   tokens: {
     '--color-accent': '#F46C38',
@@ -103,6 +103,8 @@ export const portfolioTheme = defineTheme({
     '--portfolio-nav-border': 'rgba(255, 255, 255, 0.07)',
     '--portfolio-nav-active': 'rgba(255, 255, 255, 0.08)',
     '--portfolio-nav-shadow': '0 10px 30px rgba(0, 0, 0, 0.35)',
+    '--portfolio-hover-highlight': 'rgba(255, 255, 255, 0.03)',
+    '--portfolio-hover-card-inset': '-16px',
 
     // Layout
     '--portfolio-page-gutter': 'clamp(20px, 4vw, 40px)',
@@ -128,7 +130,7 @@ export const portfolioTheme = defineTheme({
     '--portfolio-nav-top': '30px',
     '--portfolio-nav-radius': '18px',
     '--portfolio-nav-link-size': '48px',
-    '--portfolio-sticky-top': '108px',
+    '--portfolio-sticky-top': '40px',
     '--portfolio-map-height': 'clamp(220px, 19vw, 240px)',
     '--portfolio-map-radius': '6px',
     '--portfolio-control-radius': '5px',
@@ -147,9 +149,8 @@ export const portfolioTheme = defineTheme({
 
     // Effects
     '--portfolio-card-shadow': '0 24px 60px rgba(0, 0, 0, 0.35)',
-    '--portfolio-reveal-distance': '20px',
-    '--portfolio-reveal-duration': '650ms',
-    '--portfolio-reveal-ease': 'cubic-bezier(0.22, 1, 0.36, 1)',
+    '--portfolio-reveal-duration': '500ms',
+    '--portfolio-reveal-ease': 'ease-in-out',
     '--portfolio-transition':
       'color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard)',
   },

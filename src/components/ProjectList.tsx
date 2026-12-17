@@ -1,6 +1,6 @@
-import {ArrowUpRight} from 'lucide-react';
-import {Icon} from '@astryxdesign/core/Icon';
 import {Text} from '@astryxdesign/core/Text';
+import {FeatherIcon} from './FeatherIcon';
+import {SpringLink} from './SpringLink';
 import type {Project} from '../data/site';
 
 interface ProjectListProps {
@@ -12,11 +12,13 @@ export function ProjectList({items}: ProjectListProps) {
     <ul className="project-list">
       {items.map(project => (
         <li key={project.slug} className="project-list__item">
-          <a
-            className="project-row"
+          <SpringLink
+            className="project-row spring-link"
             href={project.url}
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+            translateX={10}
+            translateY={-12}>
             <img
               className="project-row__thumb"
               src={project.image}
@@ -34,15 +36,15 @@ export function ProjectList({items}: ProjectListProps) {
                 {project.description}
               </Text>
             </Text>
-            <Icon
-              icon={ArrowUpRight}
-              size="sm"
+            <FeatherIcon
+              name="arrow-up-right"
               className="project-row__arrow"
+              isMask
             />
             <Text as="span" className="visually-hidden">
               (opens in a new tab)
             </Text>
-          </a>
+          </SpringLink>
         </li>
       ))}
     </ul>

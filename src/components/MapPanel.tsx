@@ -6,9 +6,8 @@ import {
   setWorkerUrl,
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import {ExternalLink} from 'lucide-react';
-import {Icon} from '@astryxdesign/core/Icon';
 import {Stack} from '@astryxdesign/core/Stack';
+import {FeatherIcon} from './FeatherIcon';
 import {profile} from '../data/site';
 
 // MapLibre locates its worker relative to its module URL, which breaks when
@@ -95,7 +94,7 @@ export function MapPanel() {
         target="_blank"
         rel="noopener noreferrer">
         Open in Maps
-        <Icon icon={ExternalLink} size="xsm" />
+        <FeatherIcon name="external-link" className="map-panel__icon" />
       </a>
     </figure>
   );
