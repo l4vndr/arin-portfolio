@@ -203,20 +203,42 @@ a:focus-visible {
 }
 
 .site-footer {
-  padding: 0 var(--portfolio-page-gutter) clamp(28px, 4vw, 44px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 4.5vw, 4rem) var(--portfolio-page-gutter) 0;
+  background-color: var(--portfolio-bg);
+  text-align: left;
+}
+
+.site-footer__inner {
+  width: min(100%, var(--portfolio-max-width));
+  margin-inline: auto;
+}
+
+.site-footer__wordmark {
+  margin: clamp(1.5rem, 3.5vw, 3rem) 0 -0.08em;
+  font-family: var(--font-family-heading);
+  font-size: clamp(6.5rem, 33vw, 29rem);
+  font-weight: 900;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
   text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--portfolio-heading-last);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* On desktop the sticky profile card stops at the bottom of the shell content
    (the contact form). Reserve enough footer height that, at the end of the
    scroll, the form bottom is never below the card's sticky bottom, so the two
-   always finish on the same horizontal line. The extra slack lets the aligned
-   pair travel together during the final stretch of the footer transition. */
+   always finish on the same horizontal line. */
 @media (min-width: 1080px) {
   .site-footer {
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-end;
     min-height: calc(
       100vh - var(--portfolio-sticky-top) - var(--portfolio-card-height) -
         var(--portfolio-main-bottom) + var(--portfolio-footer-slack)
@@ -224,11 +246,10 @@ a:focus-visible {
   }
 }
 
-.site-footer__text {
-  margin: 0;
-  font-size: var(--portfolio-small-size);
-  line-height: 1.5;
-  color: var(--portfolio-description);
+@media (max-width: 899px) {
+  .site-footer__wordmark {
+    font-size: clamp(5rem, 33vw, 20rem);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -242,6 +263,12 @@ a:focus-visible {
   z-index: 1000;
   animation: portfolio-enter var(--portfolio-reveal-duration)
     var(--portfolio-reveal-ease) both;
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    bottom: calc(var(--portfolio-page-gutter) + 5rem);
+  }
 }
 
 .back-to-top__icon {
