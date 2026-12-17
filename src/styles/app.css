@@ -232,6 +232,36 @@ a:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
+   Back to top
+   --------------------------------------------------------------------------- */
+
+.back-to-top {
+  position: fixed;
+  right: var(--portfolio-page-gutter);
+  bottom: var(--portfolio-page-gutter);
+  z-index: 1000;
+  animation: portfolio-enter var(--portfolio-reveal-duration)
+    var(--portfolio-reveal-ease) both;
+}
+
+.back-to-top__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  font-style: normal;
+  -webkit-mask-image: var(--feather-icon-mask);
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: var(--feather-icon-mask);
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+/* ---------------------------------------------------------------------------
    Display headings
    --------------------------------------------------------------------------- */
 

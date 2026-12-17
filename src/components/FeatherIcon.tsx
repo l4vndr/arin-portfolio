@@ -1,6 +1,7 @@
 import type {CSSProperties} from 'react';
 
 export type FeatherIconName =
+  | 'arrow-up'
   | 'arrow-up-right'
   | 'external-link'
   | 'file-text'

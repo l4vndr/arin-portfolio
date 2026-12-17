@@ -1,8 +1,9 @@
 import type {ReactNode} from 'react';
 import {Stack} from '@astryxdesign/core/Stack';
+import {BackToTop} from './BackToTop';
+import {Footer} from './Footer';
 import {Nav} from './Nav';
 import {ProfileCard} from './ProfileCard';
-import {Footer} from './Footer';
 
 interface ShellProps {
   children: ReactNode;
@@ -24,6 +25,7 @@ export function Shell({children}: ShellProps) {
         </Stack>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
