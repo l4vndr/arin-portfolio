@@ -48,9 +48,9 @@ export const profile = {
     label: 'Lucknow, Uttar Pradesh, India',
     latitude: 26.8467,
     longitude: 80.9462,
-    zoom: 12,
+    zoom: 10,
     mapsUrl:
-      'https://www.openstreetmap.org/?mlat=26.8467&mlon=80.9462#map=12/26.8467/80.9462',
+      'https://www.openstreetmap.org/?mlat=26.8467&mlon=80.9462#map=10/26.8467/80.9462',
   },
   footer: '© 2026 Arin Kumar',
 } as const;
