@@ -32,7 +32,7 @@ export const portfolioTheme = defineTheme({
     },
   },
 
-  radius: {base: 8, multiplier: 1.5},
+  radius: {base: 8, multiplier: 1},
 
   motion: {fast: 260, medium: 430, slow: 850, ratio: 0.75},
 
@@ -83,6 +83,11 @@ export const portfolioTheme = defineTheme({
     '--portfolio-card-ink': '#111111',
     '--portfolio-card-muted': '#6A6B6E',
     '--portfolio-card-border': 'rgba(20, 18, 16, 0.08)',
+    '--portfolio-form-input': '#353334',
+    '--portfolio-form-input-border': 'transparent',
+    '--portfolio-form-input-placeholder': '#989898',
+    '--portfolio-form-label': '#888888',
+    '--portfolio-form-label-size': '0.75rem',
     '--portfolio-text': '#FFFFFF',
     '--portfolio-muted': '#A6A2A0',
     '--portfolio-description': '#998F8F',
@@ -111,26 +116,28 @@ export const portfolioTheme = defineTheme({
     '--portfolio-content-narrow': '720px',
     '--portfolio-main-top': 'clamp(108px, 8.6vw, 160px)',
     '--portfolio-main-bottom': 'clamp(36px, 3vw, 48px)',
-    '--portfolio-card-radius': '22px',
+    '--portfolio-card-radius': '8px',
     '--portfolio-card-pad-x': '52px',
     '--portfolio-card-pad-top': '30px',
     '--portfolio-card-pad-bottom': '36px',
-    '--portfolio-card-photo-radius': '12px',
+    '--portfolio-card-photo-radius': '8px',
     '--portfolio-card-actions-gap': '22px',
     '--portfolio-thumb-size': '134px',
-    '--portfolio-thumb-radius': '12px',
+    '--portfolio-thumb-radius': '8px',
     '--portfolio-tool-logo-size': '50px',
-    '--portfolio-tool-logo-radius': '9px',
+    '--portfolio-tool-logo-radius': '8px',
     '--portfolio-tool-columns-gap': '56px',
     '--portfolio-tool-rows-gap': '48px',
     '--portfolio-nav-top': '30px',
-    '--portfolio-nav-radius': '18px',
+    '--portfolio-nav-radius': '8px',
     '--portfolio-nav-link-size': '48px',
     '--portfolio-sticky-top': '40px',
     '--portfolio-map-height': 'clamp(220px, 19vw, 240px)',
-    '--portfolio-map-radius': '6px',
-    '--portfolio-control-radius': '5px',
-    '--portfolio-control-height': '48px',
+    '--portfolio-map-radius': '8px',
+    '--portfolio-control-radius': '8px',
+    '--portfolio-control-height': '40px',
+    // Outer textarea box is 200px including the 1px wrapper border.
+    '--portfolio-control-textarea-height': 'calc(200px - 2px)',
     '--portfolio-hairline': '1px',
 
     // Type
@@ -164,6 +171,51 @@ export const portfolioTheme = defineTheme({
         '--color-icon-primary': 'var(--portfolio-card-ink)',
         '--color-icon-secondary': 'var(--portfolio-card-muted)',
         '--color-icon-accent': 'var(--portfolio-accent-deep)',
+      },
+    },
+
+    field: {
+      base: {
+        gap: '8px',
+      },
+    },
+
+    'text-input': {
+      base: {
+        height: 'var(--portfolio-control-height)',
+        paddingBlock: '8px',
+        paddingInline: '12px',
+        borderRadius: 'var(--portfolio-control-radius)',
+        borderColor: 'var(--portfolio-form-input-border)',
+        backgroundColor: 'var(--portfolio-form-input)',
+        '--text-body-size': '0.875rem',
+        '--color-text-secondary': 'var(--portfolio-form-input-placeholder)',
+        ':focus-within': {
+          borderColor: 'var(--portfolio-accent)',
+          boxShadow: 'inset 0 0 0 2px var(--portfolio-accent-soft)',
+        },
+      },
+    },
+
+    'text-area': {
+      base: {
+        borderRadius: 'var(--portfolio-control-radius)',
+        borderColor: 'var(--portfolio-form-input-border)',
+        backgroundColor: 'var(--portfolio-form-input)',
+        '--text-body-size': '0.875rem',
+        '--color-text-secondary': 'var(--portfolio-form-input-placeholder)',
+        ':focus-within': {
+          borderColor: 'var(--portfolio-accent)',
+          boxShadow: 'inset 0 0 0 2px var(--portfolio-accent-soft)',
+        },
+      },
+    },
+
+    'text-area-control': {
+      base: {
+        minHeight: 'var(--portfolio-control-textarea-height)',
+        paddingBlock: '8px',
+        paddingInline: '12px',
       },
     },
 

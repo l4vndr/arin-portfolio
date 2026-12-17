@@ -262,10 +262,10 @@ export const portfolioTheme = {
     "--color-icon-gray": "light-dark(#474747, #9e9e9e)",
     "--color-text-gray": "light-dark(#1b1b1b, #d4d4d4)",
     "--radius-none": "0px",
-    "--radius-inner": "12px",
-    "--radius-element": "24px",
-    "--radius-container": "36px",
-    "--radius-page": "84px",
+    "--radius-inner": "8px",
+    "--radius-element": "16px",
+    "--radius-container": "24px",
+    "--radius-page": "56px",
     "--radius-chat": "28px",
     "--radius-full": "9999px",
     "--shadow-low": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))",
@@ -287,6 +287,11 @@ export const portfolioTheme = {
     "--portfolio-card-ink": "#111111",
     "--portfolio-card-muted": "#6A6B6E",
     "--portfolio-card-border": "rgba(20, 18, 16, 0.08)",
+    "--portfolio-form-input": "#353334",
+    "--portfolio-form-input-border": "transparent",
+    "--portfolio-form-input-placeholder": "#989898",
+    "--portfolio-form-label": "#888888",
+    "--portfolio-form-label-size": "0.75rem",
     "--portfolio-text": "#FFFFFF",
     "--portfolio-muted": "#A6A2A0",
     "--portfolio-description": "#998F8F",
@@ -313,26 +318,27 @@ export const portfolioTheme = {
     "--portfolio-content-narrow": "720px",
     "--portfolio-main-top": "clamp(108px, 8.6vw, 160px)",
     "--portfolio-main-bottom": "clamp(36px, 3vw, 48px)",
-    "--portfolio-card-radius": "22px",
+    "--portfolio-card-radius": "8px",
     "--portfolio-card-pad-x": "52px",
     "--portfolio-card-pad-top": "30px",
     "--portfolio-card-pad-bottom": "36px",
-    "--portfolio-card-photo-radius": "12px",
+    "--portfolio-card-photo-radius": "8px",
     "--portfolio-card-actions-gap": "22px",
     "--portfolio-thumb-size": "134px",
-    "--portfolio-thumb-radius": "12px",
+    "--portfolio-thumb-radius": "8px",
     "--portfolio-tool-logo-size": "50px",
-    "--portfolio-tool-logo-radius": "9px",
+    "--portfolio-tool-logo-radius": "8px",
     "--portfolio-tool-columns-gap": "56px",
     "--portfolio-tool-rows-gap": "48px",
     "--portfolio-nav-top": "30px",
-    "--portfolio-nav-radius": "18px",
+    "--portfolio-nav-radius": "8px",
     "--portfolio-nav-link-size": "48px",
     "--portfolio-sticky-top": "40px",
     "--portfolio-map-height": "clamp(220px, 19vw, 240px)",
-    "--portfolio-map-radius": "6px",
-    "--portfolio-control-radius": "5px",
-    "--portfolio-control-height": "48px",
+    "--portfolio-map-radius": "8px",
+    "--portfolio-control-radius": "8px",
+    "--portfolio-control-height": "40px",
+    "--portfolio-control-textarea-height": "calc(200px - 2px)",
     "--portfolio-hairline": "1px",
     "--portfolio-display-hero": "clamp(3.9rem, 9.2vw, 6.875rem)",
     "--portfolio-display-section": "clamp(3.3rem, 7.7vw, 5.7rem)",
@@ -355,6 +361,11 @@ export const portfolioTheme = {
     "--portfolio-card-ink": "portfolio",
     "--portfolio-card-muted": "portfolio",
     "--portfolio-card-border": "portfolio",
+    "--portfolio-form-input": "portfolio",
+    "--portfolio-form-input-border": "portfolio",
+    "--portfolio-form-input-placeholder": "portfolio",
+    "--portfolio-form-label": "portfolio",
+    "--portfolio-form-label-size": "portfolio",
     "--portfolio-text": "portfolio",
     "--portfolio-muted": "portfolio",
     "--portfolio-description": "portfolio",
@@ -401,6 +412,7 @@ export const portfolioTheme = {
     "--portfolio-map-radius": "portfolio",
     "--portfolio-control-radius": "portfolio",
     "--portfolio-control-height": "portfolio",
+    "--portfolio-control-textarea-height": "portfolio",
     "--portfolio-hairline": "portfolio",
     "--portfolio-display-hero": "portfolio",
     "--portfolio-display-section": "portfolio",
@@ -674,6 +686,47 @@ export const portfolioTheme = {
       "base": {
         "padding": "var(--spacing-3)"
       }
+    },
+    "field": {
+      "base": {
+        "gap": "8px"
+      }
+    },
+    "text-input": {
+      "base": {
+        "height": "var(--portfolio-control-height)",
+        "paddingBlock": "8px",
+        "paddingInline": "12px",
+        "borderRadius": "var(--portfolio-control-radius)",
+        "borderColor": "var(--portfolio-form-input-border)",
+        "backgroundColor": "var(--portfolio-form-input)",
+        "--text-body-size": "0.875rem",
+        "--color-text-secondary": "var(--portfolio-form-input-placeholder)",
+        ":focus-within": {
+          "borderColor": "var(--portfolio-accent)",
+          "boxShadow": "inset 0 0 0 2px var(--portfolio-accent-soft)"
+        }
+      }
+    },
+    "text-area": {
+      "base": {
+        "borderRadius": "var(--portfolio-control-radius)",
+        "borderColor": "var(--portfolio-form-input-border)",
+        "backgroundColor": "var(--portfolio-form-input)",
+        "--text-body-size": "0.875rem",
+        "--color-text-secondary": "var(--portfolio-form-input-placeholder)",
+        ":focus-within": {
+          "borderColor": "var(--portfolio-accent)",
+          "boxShadow": "inset 0 0 0 2px var(--portfolio-accent-soft)"
+        }
+      }
+    },
+    "text-area-control": {
+      "base": {
+        "minHeight": "var(--portfolio-control-textarea-height)",
+        "paddingBlock": "8px",
+        "paddingInline": "12px"
+      }
     }
   },
   __onDark: {
@@ -747,7 +800,7 @@ export const portfolioTheme = {
     },
     "radius": {
       "base": 8,
-      "multiplier": 1.5
+      "multiplier": 1
     },
     "motion": {
       "fast": 260,

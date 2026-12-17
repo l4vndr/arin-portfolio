@@ -79,7 +79,7 @@ a:focus-visible {
   margin: 24px auto 0;
   padding: 4px 7px;
   border: var(--portfolio-hairline) solid var(--portfolio-nav-border);
-  border-radius: 16px;
+  border-radius: var(--portfolio-nav-radius);
   background-color: var(--portfolio-nav-bg);
 }
 
@@ -98,7 +98,7 @@ a:focus-visible {
   justify-content: center;
   width: 42px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-element);
   text-decoration: none;
 }
 
@@ -123,7 +123,7 @@ a:focus-visible {
 @media (min-width: 1080px) {
   .site-nav {
     padding: 3px 8px;
-    border-radius: 16px;
+    border-radius: var(--portfolio-nav-radius);
   }
 
   .site-nav__list {
@@ -133,7 +133,7 @@ a:focus-visible {
   .site-nav__link {
     width: var(--portfolio-nav-link-size);
     height: 42px;
-    border-radius: 12px;
+    border-radius: var(--radius-element);
   }
 
   .site-nav__icon {
@@ -416,7 +416,7 @@ a:focus-visible {
   height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   background: transparent;
   color: var(--portfolio-accent);
   transition:
@@ -785,7 +785,7 @@ a:focus-visible {
   width: 92px;
   height: 92px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: var(--portfolio-thumb-radius);
   background-color: var(--portfolio-surface);
 }
 
@@ -920,7 +920,7 @@ a:focus-visible {
   width: 58px;
   height: 58px;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: var(--portfolio-tool-logo-radius);
 }
 
 .tool-card__body {
@@ -1023,6 +1023,11 @@ a:focus-visible {
 
 .contact-form__field {
   width: 100%;
+}
+
+.contact-form label {
+  color: var(--portfolio-form-label);
+  font-size: var(--portfolio-form-label-size);
 }
 
 .contact-form__submit {
