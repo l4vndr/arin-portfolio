@@ -69,3 +69,411 @@ a:focus-visible {
   outline-color: var(--color-on-accent);
 }
 
+/* ---------------------------------------------------------------------------
+   Navigation pill
+   --------------------------------------------------------------------------- */
+
+.site-nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 1000;
+  transform: translateX(-50%);
+  padding: 4px 7px;
+  border: var(--portfolio-hairline) solid var(--portfolio-nav-border);
+  border-radius: 16px;
+  background-color: var(--portfolio-nav-bg);
+  box-shadow: var(--portfolio-nav-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--portfolio-muted);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.site-nav__link svg {
+  width: 19px;
+  height: 19px;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  color: var(--portfolio-text);
+  background-color: var(--portfolio-nav-active);
+}
+
+.site-nav__link:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1080px) {
+  .site-nav {
+    top: var(--portfolio-nav-top);
+    padding: 3px 8px;
+    border-radius: 16px;
+  }
+
+  .site-nav__list {
+    gap: 10px;
+  }
+
+  .site-nav__link {
+    width: var(--portfolio-nav-link-size);
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .site-nav__link svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Shell
+   --------------------------------------------------------------------------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 56px);
+  width: min(calc(100% - 2 * var(--portfolio-page-gutter)), 1160px);
+  margin-inline: auto;
+  padding: var(--portfolio-main-top) 0 var(--portfolio-main-bottom);
+}
+
+.shell:focus {
+  outline: none;
+}
+
+.shell__aside {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.shell__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--portfolio-section-gap);
+  width: 100%;
+  max-width: var(--portfolio-content-narrow);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (min-width: 1080px) {
+  .shell {
+    grid-template-columns: var(--portfolio-card-width) minmax(0, 1fr);
+    column-gap: var(--portfolio-shell-gap);
+    row-gap: 0;
+    width: min(var(--portfolio-max-width), calc(100% - 2 * var(--portfolio-page-gutter)));
+    align-items: start;
+    padding-top: var(--portfolio-main-top);
+  }
+
+  .shell__aside {
+    position: sticky;
+    top: var(--portfolio-sticky-top);
+    display: block;
+  }
+
+  .shell__content {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+.site-footer {
+  padding: 0 var(--portfolio-page-gutter) clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+
+.site-footer__text {
+  margin: 0;
+  font-size: var(--portfolio-small-size);
+  line-height: 1.5;
+  color: var(--portfolio-description);
+}
+
+/* ---------------------------------------------------------------------------
+   Profile card
+   --------------------------------------------------------------------------- */
+
+.profile-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--portfolio-card-pad-top) var(--portfolio-card-pad-x)
+    var(--portfolio-card-pad-bottom);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--portfolio-card-radius);
+  background-color: var(--portfolio-card);
+  box-shadow: var(--portfolio-card-shadow);
+  color: var(--portfolio-card-ink);
+  text-align: center;
+}
+
+.profile-card__arc-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 344px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--portfolio-accent);
+  pointer-events: none;
+}
+
+.profile-card__photo {
+  order: 1;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, clamp(258px, 37vw, 520px));
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: var(--portfolio-card-photo-radius);
+  background-color: var(--portfolio-accent-deep);
+}
+
+.profile-card__name {
+  order: 3;
+  position: relative;
+  z-index: 1;
+  margin: 30px 0 0;
+  font-family: var(--font-family-heading);
+  font-weight: 900;
+  font-size: clamp(2rem, 4.9vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: var(--portfolio-card-ink);
+}
+
+.profile-card__flame {
+  order: 2;
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: none;
+  align-self: flex-start;
+  width: 344px;
+  max-width: calc(100% + 2 * var(--portfolio-card-pad-x));
+  height: auto;
+  margin: -80px 0 0 calc(-1 * var(--portfolio-card-pad-x));
+  overflow: visible;
+  color: var(--portfolio-accent);
+  pointer-events: none;
+}
+
+.profile-card__flame-icon {
+  fill: none;
+  stroke: var(--portfolio-card);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-card__bio {
+  order: 4;
+  position: relative;
+  z-index: 1;
+  max-width: 300px;
+  margin: 12px 0 0;
+  font-size: clamp(1.02rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.008em;
+  color: var(--portfolio-card-muted);
+}
+
+.profile-card__actions {
+  order: 5;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(26px, 4vw, 40px);
+  margin-top: clamp(24px, 3vw, 32px);
+}
+
+.profile-card__action,
+.profile-card__actions button,
+.profile-card__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--portfolio-accent);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.profile-card__actions svg {
+  width: 25px;
+  height: 25px;
+}
+
+.profile-card__action:hover,
+.profile-card__actions button:hover,
+.profile-card__actions a:hover {
+  color: var(--portfolio-accent-deep);
+  transform: translateY(-1px);
+}
+
+.profile-card__action:focus-visible,
+.profile-card__actions button:focus-visible,
+.profile-card__actions a:focus-visible {
+  outline: 2px solid var(--portfolio-accent-deep);
+  outline-offset: 4px;
+}
+
+/* Tablet / mobile card: landscape photo, flame badge over its lower-left */
+@media (max-width: 1079px) {
+  .profile-card {
+    --portfolio-card-pad-x: clamp(36px, 6.5vw, 56px);
+    --portfolio-card-pad-top: clamp(30px, 5vw, 44px);
+    --portfolio-card-pad-bottom: clamp(30px, 4vw, 38px);
+  }
+
+  .profile-card__arc-top {
+    width: min(440px, 100%);
+  }
+
+  .profile-card__name {
+    margin-top: 30px;
+  }
+
+  .profile-card__bio {
+    margin-top: 12px;
+  }
+}
+
+/* Phone card: near full-width photo, smaller badge arc hugging its lower-left */
+@media (max-width: 600px) {
+  .profile-card {
+    --portfolio-card-pad-x: 22px;
+    --portfolio-card-pad-top: 22px;
+    --portfolio-card-pad-bottom: 30px;
+  }
+
+  .profile-card__photo {
+    width: 100%;
+  }
+
+  .profile-card__flame {
+    width: 240px;
+    margin: -50px 0 0 calc(-1 * var(--portfolio-card-pad-x) - 12px);
+  }
+
+  .profile-card__name {
+    margin-top: 6px;
+    font-size: 2.25rem;
+  }
+
+  .profile-card__bio {
+    max-width: 282px;
+    margin-top: 10px;
+    font-size: 1.0625rem;
+  }
+
+  .profile-card__actions {
+    gap: 32px;
+    margin-top: 26px;
+  }
+
+  .profile-card__actions svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Desktop card: portrait photo, flame badge below the name */
+@media (min-width: 1080px) {
+  .profile-card {
+    padding: var(--portfolio-card-pad-top) var(--portfolio-card-pad-x)
+      var(--portfolio-card-pad-bottom);
+  }
+
+  .profile-card__photo {
+    width: 240px;
+    aspect-ratio: 5 / 6;
+    object-position: center 24%;
+  }
+
+  .profile-card__name {
+    order: 2;
+    margin-top: 20px;
+    font-size: var(--portfolio-card-name-size);
+  }
+
+  .profile-card__flame {
+    order: 3;
+    width: 344px;
+    margin: 2px 0 0 calc(-1 * var(--portfolio-card-pad-x));
+  }
+
+  .profile-card__bio {
+    margin: 4px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.32;
+  }
+
+  .profile-card__actions {
+    gap: var(--portfolio-card-actions-gap);
+    margin-top: 32px;
+  }
+
+  .profile-card__action,
+  .profile-card__actions button,
+  .profile-card__actions a {
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+  }
+
+  .profile-card__actions svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+

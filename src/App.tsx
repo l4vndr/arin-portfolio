@@ -1,8 +1,12 @@
+import {Shell} from './components/Shell';
+
 export default function App() {
   return (
-    <main className="shell" id="main-content">
-      <h1>Arin Kumar</h1>
-      <p>Portfolio coming soon.</p>
-    </main>
+    <Shell>
+      <section className="content-section">
+        <h1 className="display-heading">ARIN KUMAR</h1>
+        <p>Robotics Software Engineer</p>
+      </section>
+    </Shell>
   );
 }

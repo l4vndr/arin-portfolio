@@ -1,5 +1,6 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
+import {BrowserRouter} from 'react-router-dom';
 import {Theme} from '@astryxdesign/core/theme';
 
 import '@astryxdesign/core/reset.css';
@@ -25,7 +26,9 @@ const activeMode =
 createRoot(rootElement).render(
   <StrictMode>
     <Theme theme={activeTheme} mode={activeMode}>
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </Theme>
   </StrictMode>,
 );
