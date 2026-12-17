@@ -578,6 +578,204 @@ a:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.hero .display-heading--hero {
+  margin-bottom: 20px;
+}
+
+.hero__lead,
+.hero__follow {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: 0.002em;
+  color: var(--portfolio-description);
+  text-wrap: pretty;
+}
+
+.hero__follow {
+  margin-top: 22px;
+}
+
+.hero .map-panel {
+  margin-top: clamp(30px, 4vw, 56px);
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .hero__lead,
+  .hero__follow {
+    max-width: 680px;
+    font-size: clamp(1rem, 1.9vw, 1.3rem);
+  }
+}
+
+@media (min-width: 1080px) {
+  .hero {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero .display-heading--hero {
+    margin-bottom: 12px;
+  }
+
+  .hero__lead,
+  .hero__follow {
+    font-size: var(--portfolio-body-size);
+    line-height: var(--portfolio-body-leading);
+  }
+
+  .hero__follow {
+    margin-top: 26px;
+  }
+
+  .hero .map-panel {
+    margin-top: 58px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Map
+   --------------------------------------------------------------------------- */
+
+.map-panel {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--portfolio-map-radius);
+  background-color: var(--portfolio-surface);
+  isolation: isolate;
+}
+
+.map-panel__canvas {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 56vw, 280px);
+  background-color: var(--portfolio-surface);
+  font-family: var(--font-family-body);
+}
+
+.map-panel__open {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: var(--portfolio-hairline) solid var(--portfolio-border);
+  border-radius: var(--radius-inner);
+  background-color: var(--portfolio-nav-bg);
+  color: var(--portfolio-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.map-panel__open:hover {
+  border-color: var(--portfolio-border-strong);
+  background-color: var(--portfolio-surface-elevated);
+  color: var(--color-on-accent);
+}
+
+.map-panel .maplibregl-map {
+  background-color: var(--portfolio-surface);
+  font-family: var(--font-family-body);
+}
+
+.map-panel__canvas--fallback {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    var(--portfolio-surface-elevated) 0%,
+    var(--portfolio-surface) 55%,
+    var(--portfolio-bg) 100%
+  );
+}
+
+.map-panel .maplibregl-ctrl-group {
+  margin: 12px;
+  overflow: hidden;
+  border: var(--portfolio-hairline) solid var(--portfolio-border);
+  border-radius: var(--radius-element);
+  background-color: var(--portfolio-nav-bg);
+  box-shadow: none;
+}
+
+.map-panel .maplibregl-ctrl-group button {
+  width: 30px;
+  height: 30px;
+  border-bottom: var(--portfolio-hairline) solid var(--portfolio-border);
+  background-color: transparent;
+  color: var(--portfolio-text);
+}
+
+.map-panel .maplibregl-ctrl-group button:last-child {
+  border-bottom: 0;
+}
+
+.map-panel .maplibregl-ctrl-group button:hover {
+  background-color: var(--portfolio-surface-elevated);
+}
+
+.map-panel .maplibregl-ctrl-group button span {
+  filter: invert(1) brightness(1.05);
+}
+
+.map-panel .maplibregl-ctrl-attrib {
+  background-color: var(--portfolio-nav-bg);
+  color: var(--portfolio-description);
+  font-size: 0.65rem;
+  line-height: 1.4;
+}
+
+.map-panel .maplibregl-ctrl-attrib a {
+  color: var(--portfolio-body-on-dark);
+}
+
+.map-panel .maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 24px;
+}
+
+.map-panel .maplibregl-ctrl-attrib-button {
+  background-color: var(--portfolio-surface-elevated);
+}
+
+.map-panel__marker {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-on-accent);
+  border-radius: 50%;
+  background-color: var(--portfolio-accent);
+  box-shadow: 0 0 0 6px var(--portfolio-accent-soft);
+}
+
+@media (min-width: 1080px) {
+  .map-panel__canvas {
+    height: var(--portfolio-map-height);
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Projects
    --------------------------------------------------------------------------- */
 
