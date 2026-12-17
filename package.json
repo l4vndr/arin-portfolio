@@ -1,0 +1,33 @@
+{
+  "name": "arin-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Arin Kumar",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.27",
+    "@astryxdesign/core": "^0.7.27",
+    "@astryxdesign/theme-neutral": "^0.7.27",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.94.0",
+    "maplibre-gl": "^6.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
