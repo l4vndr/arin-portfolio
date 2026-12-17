@@ -372,10 +372,6 @@
     --portfolio-card-ink: #111111;
     --portfolio-card-muted: #6A6B6E;
     --portfolio-card-border: rgba(20, 18, 16, 0.08);
-    --portfolio-input: #353334;
-    --portfolio-input-border: rgba(255, 255, 255, 0.05);
-    --portfolio-input-placeholder: #989898;
-    --portfolio-label: #888888;
     --portfolio-text: #FFFFFF;
     --portfolio-muted: #A6A2A0;
     --portfolio-description: #998F8F;
@@ -421,8 +417,7 @@
     --portfolio-map-height: clamp(220px, 19vw, 240px);
     --portfolio-map-radius: 6px;
     --portfolio-control-radius: 5px;
-    --portfolio-control-height: 40px;
-    --portfolio-control-textarea-height: 200px;
+    --portfolio-control-height: 48px;
     --portfolio-hairline: 1px;
     --portfolio-display-hero: clamp(3.9rem, 9.2vw, 6.875rem);
     --portfolio-display-section: clamp(3.3rem, 7.7vw, 5.7rem);

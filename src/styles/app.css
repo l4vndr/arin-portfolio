@@ -1025,57 +1025,6 @@ a:focus-visible {
   width: 100%;
 }
 
-.contact-form .astryx-text-input,
-.contact-form .astryx-text-area {
-  width: 100%;
-}
-
-.contact-form label {
-  color: var(--portfolio-label);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.contact-form__control {
-  padding: 0;
-  border: var(--portfolio-hairline) solid var(--portfolio-input-border);
-  border-radius: var(--portfolio-control-radius);
-  background-color: var(--portfolio-input);
-  box-shadow: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    outline-color var(--duration-fast) var(--ease-standard);
-}
-
-.contact-form__control input,
-.contact-form__control textarea {
-  min-height: var(--portfolio-control-height);
-  padding: 10px 14px;
-  background-color: transparent;
-  color: var(--portfolio-text);
-  font-family: var(--font-family-body);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.contact-form__control textarea {
-  min-height: var(--portfolio-control-textarea-height);
-  resize: vertical;
-}
-
-.contact-form__control input::placeholder,
-.contact-form__control textarea::placeholder {
-  color: var(--portfolio-input-placeholder);
-  opacity: 1;
-}
-
-.contact-form__control:focus-within {
-  border-color: var(--portfolio-accent);
-  outline: 2px solid var(--portfolio-accent-soft);
-  outline-offset: 1px;
-}
-
 .contact-form__submit {
   justify-content: center;
   min-height: var(--portfolio-control-height);
@@ -1111,16 +1060,6 @@ a:focus-visible {
 @media (max-width: 480px) {
   .contact-form {
     gap: 16px 12px;
-  }
-
-  .contact-form label {
-    font-size: 0.75rem;
-  }
-
-  .contact-form__control input,
-  .contact-form__control textarea {
-    padding-inline: 11px;
-    font-size: 0.84rem;
   }
 }
 

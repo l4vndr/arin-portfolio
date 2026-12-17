@@ -59,10 +59,13 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+    <form
+      className="contact-form"
+      onSubmit={handleSubmit}
+      autoComplete="off"
+      noValidate>
       <TextInput
         containerClassName="contact-form__field contact-form__field--name"
-        controlClassName="contact-form__control"
         label="Name"
         placeholder="Your Name"
         value={name}
@@ -70,9 +73,9 @@ export function ContactForm() {
           setName(value);
           clearError('name');
         }}
-        htmlName="name"
-        autoComplete="name"
-        width="100%"
+        htmlName="contact-name"
+        autoComplete="off"
+        data-bwignore="true"
         status={
           errors.name
             ? {type: 'error', message: errors.name}
@@ -83,7 +86,6 @@ export function ContactForm() {
 
       <TextInput
         containerClassName="contact-form__field contact-form__field--email"
-        controlClassName="contact-form__control"
         label="Email"
         type="email"
         placeholder="Your@email.com"
@@ -92,9 +94,9 @@ export function ContactForm() {
           setEmail(value);
           clearError('email');
         }}
-        htmlName="email"
-        autoComplete="email"
-        width="100%"
+        htmlName="contact-email"
+        autoComplete="off"
+        data-bwignore="true"
         status={
           errors.email
             ? {type: 'error', message: errors.email}
@@ -105,7 +107,6 @@ export function ContactForm() {
 
       <TextArea
         containerClassName="contact-form__field contact-form__field--message"
-        controlClassName="contact-form__control contact-form__control--message"
         label="Message"
         placeholder="Message"
         value={message}
@@ -113,9 +114,9 @@ export function ContactForm() {
           setMessage(value);
           clearError('message');
         }}
-        htmlName="message"
-        rows={5}
-        width="100%"
+        htmlName="contact-message"
+        autoComplete="off"
+        data-bwignore="true"
         status={
           errors.message
             ? {type: 'error', message: errors.message}
