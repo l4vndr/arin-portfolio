@@ -1,0 +1,181 @@
+import {defineTheme} from '@astryxdesign/core/theme';
+import {neutralTheme} from '@astryxdesign/theme-neutral';
+
+/**
+ * Portfolio is dark-only: the reference design has a single near-black
+ * surface, an orange accent, and a white profile card.
+ */
+export const colorModes = ['dark'] as const;
+
+export const portfolioTheme = defineTheme({
+  name: 'portfolio',
+  extends: neutralTheme,
+
+  typography: {
+    scale: {base: 16, ratio: 1.25},
+    body: {
+      family: 'Inter Variable',
+      fallbacks:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    },
+    heading: {
+      family: 'Inter Variable',
+      fallbacks:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      weight: '900',
+      weights: {1: '900', 2: '900', 3: '900', 4: '900'},
+    },
+    code: {
+      family: 'ui-monospace',
+      fallbacks:
+        '"SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    },
+  },
+
+  radius: {base: 8, multiplier: 1.5},
+
+  motion: {fast: 160, medium: 320, slow: 650, ratio: 0.75},
+
+  tokens: {
+    '--color-accent': '#F46C38',
+    '--color-accent-muted': 'rgba(244, 108, 56, 0.16)',
+    '--color-on-accent': '#FFFFFF',
+    '--color-neutral': 'rgba(255, 255, 255, 0.10)',
+
+    '--color-background-body': '#151312',
+    '--color-background-surface': '#1E1C1B',
+    '--color-background-card': '#1E1C1B',
+    '--color-background-popover': '#1E1C1B',
+    '--color-background-muted': '#1E1C1B',
+    '--color-background-inverted': '#EDEDED',
+
+    '--color-overlay': 'rgba(0, 0, 0, 0.70)',
+    '--color-overlay-hover': 'rgba(255, 255, 255, 0.06)',
+    '--color-overlay-pressed': 'rgba(255, 255, 255, 0.10)',
+
+    '--color-text-primary': '#F5F3F2',
+    '--color-text-secondary': '#A6A2A0',
+    '--color-text-disabled': '#6B6765',
+    '--color-text-accent': '#F46C38',
+    '--color-on-dark': '#FFFFFF',
+    '--color-on-light': '#151312',
+
+    '--color-icon-accent': '#F46C38',
+    '--color-icon-primary': '#EDEDED',
+    '--color-icon-secondary': '#A6A2A0',
+    '--color-icon-disabled': '#6B6765',
+
+    '--color-border': 'rgba(255, 255, 255, 0.12)',
+    '--color-border-emphasized': 'rgba(255, 255, 255, 0.24)',
+    '--color-border-control': 'rgba(255, 255, 255, 0.36)',
+
+    '--color-shadow': 'rgba(0, 0, 0, 0.50)',
+    '--color-tint-hover': 'rgba(255, 255, 255, 0.06)',
+    '--focus-outline-color': '#F46C38',
+  },
+
+  localTokens: {
+    // Core palette
+    '--portfolio-bg': '#151312',
+    '--portfolio-surface': '#1E1C1B',
+    '--portfolio-surface-elevated': '#2A2726',
+    '--portfolio-card': '#FFFFFF',
+    '--portfolio-card-ink': '#111111',
+    '--portfolio-card-muted': '#6A6B6E',
+    '--portfolio-card-border': 'rgba(20, 18, 16, 0.08)',
+    '--portfolio-input': '#353334',
+    '--portfolio-input-border': 'rgba(255, 255, 255, 0.05)',
+    '--portfolio-input-placeholder': '#989898',
+    '--portfolio-label': '#888888',
+    '--portfolio-text': '#FFFFFF',
+    '--portfolio-muted': '#A6A2A0',
+    '--portfolio-description': '#998F8F',
+    '--portfolio-body-on-dark': '#A49C9C',
+    '--portfolio-accent': '#F46C38',
+    '--portfolio-accent-deep': '#D64003',
+    '--portfolio-accent-soft': 'rgba(244, 108, 56, 0.16)',
+    '--portfolio-success': '#7BD88F',
+    '--portfolio-error': '#FF8F73',
+    '--portfolio-heading-last': '#353334',
+    '--portfolio-border': 'rgba(255, 255, 255, 0.12)',
+    '--portfolio-border-strong': 'rgba(255, 255, 255, 0.24)',
+    '--portfolio-nav-bg': 'rgba(28, 26, 25, 0.92)',
+    '--portfolio-nav-border': 'rgba(255, 255, 255, 0.07)',
+    '--portfolio-nav-active': 'rgba(255, 255, 255, 0.08)',
+    '--portfolio-nav-shadow': '0 10px 30px rgba(0, 0, 0, 0.35)',
+
+    // Layout
+    '--portfolio-page-gutter': 'clamp(20px, 4vw, 40px)',
+    '--portfolio-max-width': '1140px',
+    '--portfolio-card-width': '344px',
+    '--portfolio-shell-gap': 'clamp(40px, 5.4vw, 100px)',
+    '--portfolio-section-gap': 'clamp(76px, 8.2vw, 132px)',
+    '--portfolio-content-narrow': '720px',
+    '--portfolio-main-top': 'clamp(108px, 8.6vw, 160px)',
+    '--portfolio-main-bottom': 'clamp(36px, 3vw, 48px)',
+    '--portfolio-card-radius': '22px',
+    '--portfolio-card-pad-x': '52px',
+    '--portfolio-card-pad-top': '30px',
+    '--portfolio-card-pad-bottom': '36px',
+    '--portfolio-card-photo-radius': '12px',
+    '--portfolio-card-actions-gap': '22px',
+    '--portfolio-thumb-size': '134px',
+    '--portfolio-thumb-radius': '12px',
+    '--portfolio-tool-logo-size': '50px',
+    '--portfolio-tool-logo-radius': '9px',
+    '--portfolio-tool-columns-gap': '56px',
+    '--portfolio-tool-rows-gap': '48px',
+    '--portfolio-nav-top': '30px',
+    '--portfolio-nav-radius': '18px',
+    '--portfolio-nav-link-size': '48px',
+    '--portfolio-sticky-top': '108px',
+    '--portfolio-map-height': 'clamp(220px, 19vw, 240px)',
+    '--portfolio-map-radius': '6px',
+    '--portfolio-control-radius': '5px',
+    '--portfolio-control-height': '40px',
+    '--portfolio-control-textarea-height': '200px',
+    '--portfolio-hairline': '1px',
+
+    // Type
+    '--portfolio-display-hero': 'clamp(3.9rem, 9.2vw, 6.875rem)',
+    '--portfolio-display-section': 'clamp(3.3rem, 7.7vw, 5.7rem)',
+    '--portfolio-display-leading': '1',
+    '--portfolio-card-name-size': '2.2rem',
+    '--portfolio-body-size': '1.125rem',
+    '--portfolio-body-leading': '1.42',
+    '--portfolio-small-size': '0.875rem',
+
+    // Effects
+    '--portfolio-card-shadow': '0 24px 60px rgba(0, 0, 0, 0.35)',
+    '--portfolio-reveal-distance': '20px',
+    '--portfolio-reveal-duration': '650ms',
+    '--portfolio-reveal-ease': 'cubic-bezier(0.22, 1, 0.36, 1)',
+    '--portfolio-transition':
+      'color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard)',
+  },
+
+  components: {
+    card: {
+      base: {
+        borderRadius: 'var(--portfolio-card-radius)',
+        boxShadow: 'var(--portfolio-card-shadow)',
+      },
+      'variant:default': {
+        backgroundColor: 'var(--portfolio-card)',
+        '--color-text-primary': 'var(--portfolio-card-ink)',
+        '--color-text-secondary': 'var(--portfolio-card-muted)',
+        '--color-text-accent': 'var(--portfolio-accent-deep)',
+        '--color-icon-primary': 'var(--portfolio-card-ink)',
+        '--color-icon-secondary': 'var(--portfolio-card-muted)',
+        '--color-icon-accent': 'var(--portfolio-accent-deep)',
+      },
+    },
+
+    button: {
+      base: {
+        borderRadius: 'var(--portfolio-control-radius)',
+        fontWeight: 'var(--font-weight-semibold)',
+      },
+    },
+  },
+});
