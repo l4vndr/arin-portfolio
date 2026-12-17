@@ -6,6 +6,7 @@ import {Theme} from '@astryxdesign/core/theme';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import '@fontsource-variable/inter/wght.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 import {themes, defaultThemeSlug, themeModes} from './astryx-themes.js';
 import App from './App';

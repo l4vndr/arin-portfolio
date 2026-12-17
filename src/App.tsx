@@ -1,12 +1,39 @@
+import {useEffect} from 'react';
+import {Navigate, Route, Routes, useLocation} from 'react-router-dom';
 import {Shell} from './components/Shell';
+import {HomePage} from './pages/HomePage';
+import {ProjectsPage} from './pages/ProjectsPage';
+import {ToolsPage} from './pages/ToolsPage';
+
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Arin Kumar — Robotics Software Engineer',
+  '/projects': 'Projects — Arin Kumar',
+  '/tools': 'Tools — Arin Kumar',
+};
+
+function RouteEffects() {
+  const {pathname} = useLocation();
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[pathname] ?? PAGE_TITLES['/'];
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 export default function App() {
   return (
-    <Shell>
-      <section className="content-section">
-        <h1 className="display-heading">ARIN KUMAR</h1>
-        <p>Robotics Software Engineer</p>
-      </section>
-    </Shell>
+    <>
+      <RouteEffects />
+      <Shell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Shell>
+    </>
   );
 }
