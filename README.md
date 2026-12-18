@@ -36,6 +36,16 @@ npm run dev
 
 Images live under `public/assets/`; the site references the optimized copies in `public/assets/optimized/`. `public/resume.pdf` is a placeholder until the real resume is supplied, and `arin@example.com` is a placeholder email.
 
+### Social link previews
+
+`public/og-image.jpg` is the 1200×630 card shown when the site is shared on WhatsApp, LinkedIn, etc., with its meta tags in `index.html` (absolute URLs on `https://arinkumar.me`). After changing the name, role, or headshot, regenerate it with:
+
+```bash
+python3 scripts/generate-og-image.py  # needs pillow, fonttools, brotli
+```
+
+LinkedIn and WhatsApp cache previews; use LinkedIn's Post Inspector or re-share to refresh after deploying.
+
 ### Theme
 
 Visual tokens live in `src/themes/portfolio/portfolioTheme.ts`. After changing them, rebuild the theme artifacts:
