@@ -981,19 +981,20 @@ a:focus-visible {
   outline-offset: 8px;
 }
 
-/* Tablet: text only, matching the reference's single-column layout */
+/* Tablet: rows keep their thumbnail alongside the text */
 @media (min-width: 640px) and (max-width: 1079px) {
   .project-row {
     padding: 16px 20px;
   }
 
   .project-row__content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 20px;
   }
 
   .project-row__thumb {
-    display: none;
+    width: 104px;
+    height: 104px;
   }
 
   .project-row__title {
