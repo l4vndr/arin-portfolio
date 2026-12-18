@@ -19,6 +19,97 @@ const FAST_ROOT =
   (-DAMPING - Math.sqrt(DAMPING ** 2 - 4 * MASS * STIFFNESS)) /
   (2 * MASS);
 
+// Shared touch-highlight coordinator for non-hover/mobile viewports so all
+// SpringLink cards share one set of document/window listeners.
+let touchUsers = 0;
+let activeTouchLink: HTMLAnchorElement | null = null;
+let teardownTouchListeners: (() => void) | null = null;
+
+function setActiveTouchLink(next: HTMLAnchorElement | null) {
+  if (activeTouchLink === next) return;
+  activeTouchLink?.classList.remove('is-active');
+  activeTouchLink = next;
+  activeTouchLink?.classList.add('is-active');
+}
+
+function retainTouchHighlight(link: HTMLAnchorElement) {
+  if (touchUsers === 0) {
+    let downX = 0;
+    let downY = 0;
+    let moved = false;
+    let pressedLink: HTMLAnchorElement | null = null;
+    let holdTimer: number | null = null;
+
+    const clearHoldTimer = () => {
+      if (holdTimer !== null) {
+        window.clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    };
+
+    const onDown = (event: PointerEvent) => {
+      downX = event.clientX;
+      downY = event.clientY;
+      moved = false;
+      pressedLink =
+        event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>('.spring-link')
+          : null;
+      clearHoldTimer();
+      if (pressedLink) {
+        const target = pressedLink;
+        holdTimer = window.setTimeout(() => {
+          holdTimer = null;
+          if (!moved) setActiveTouchLink(target);
+        }, 80);
+      }
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) {
+        moved = true;
+        clearHoldTimer();
+      }
+    };
+
+    const onScroll = () => {
+      moved = true;
+      clearHoldTimer();
+    };
+
+    const onCommit = () => {
+      clearHoldTimer();
+      if (!moved) setActiveTouchLink(pressedLink);
+    };
+
+    document.addEventListener('pointerdown', onDown, {passive: true});
+    document.addEventListener('pointermove', onMove, {passive: true});
+    document.addEventListener('pointerup', onCommit, {passive: true});
+    document.addEventListener('pointercancel', clearHoldTimer, {passive: true});
+    document.addEventListener('contextmenu', onCommit, {passive: true});
+    window.addEventListener('scroll', onScroll, {passive: true});
+
+    teardownTouchListeners = () => {
+      clearHoldTimer();
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onCommit);
+      document.removeEventListener('pointercancel', clearHoldTimer);
+      document.removeEventListener('contextmenu', onCommit);
+      window.removeEventListener('scroll', onScroll);
+      teardownTouchListeners = null;
+    };
+  }
+
+  touchUsers += 1;
+
+  return () => {
+    if (activeTouchLink === link) setActiveTouchLink(null);
+    touchUsers -= 1;
+    if (touchUsers === 0) teardownTouchListeners?.();
+  };
+}
+
 export function SpringLink({
   translateX = 0,
   translateY = 0,
@@ -115,110 +206,7 @@ export function SpringLink({
       window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
       window.innerWidth >= 1080;
 
-    if (!canHover()) {
-      let downX = 0;
-      let downY = 0;
-      let moved = false;
-      let holdTimer: number | null = null;
-      let docDownX = 0;
-      let docDownY = 0;
-      let docMoved = false;
-
-      const clearHoldTimer = () => {
-        if (holdTimer !== null) {
-          window.clearTimeout(holdTimer);
-          holdTimer = null;
-        }
-      };
-
-      const activate = () => {
-        document
-          .querySelectorAll('.spring-link.is-active')
-          .forEach(el => {
-            if (el !== link) el.classList.remove('is-active');
-          });
-        link.classList.add('is-active');
-      };
-
-      const onLinkDown = (event: PointerEvent) => {
-        downX = event.clientX;
-        downY = event.clientY;
-        moved = false;
-        clearHoldTimer();
-        holdTimer = window.setTimeout(() => {
-          holdTimer = null;
-          if (!moved) activate();
-        }, 80);
-      };
-
-      const onLinkMove = (event: PointerEvent) => {
-        if (Math.hypot(event.clientX - downX, event.clientY - downY) > 4) {
-          moved = true;
-          clearHoldTimer();
-        }
-      };
-
-      const onScroll = () => {
-        moved = true;
-        clearHoldTimer();
-      };
-
-      const onLinkUp = () => {
-        clearHoldTimer();
-        if (!moved) activate();
-      };
-
-      const onLinkCancel = () => {
-        clearHoldTimer();
-      };
-
-      const onDocDown = (event: PointerEvent) => {
-        docDownX = event.clientX;
-        docDownY = event.clientY;
-        docMoved = false;
-      };
-
-      const onDocMove = (event: PointerEvent) => {
-        if (
-          Math.hypot(event.clientX - docDownX, event.clientY - docDownY) > 8
-        ) {
-          docMoved = true;
-        }
-      };
-
-      const onDocUp = (event: PointerEvent) => {
-        if (docMoved) return;
-        if (
-          event.target instanceof Node &&
-          !link.contains(event.target)
-        ) {
-          link.classList.remove('is-active');
-        }
-      };
-
-      link.addEventListener('pointerdown', onLinkDown, {passive: true});
-      link.addEventListener('pointermove', onLinkMove, {passive: true});
-      link.addEventListener('pointerup', onLinkUp, {passive: true});
-      link.addEventListener('pointercancel', onLinkCancel, {passive: true});
-      link.addEventListener('contextmenu', onLinkUp, {passive: true});
-      window.addEventListener('scroll', onScroll, {passive: true});
-      document.addEventListener('pointerdown', onDocDown, {passive: true});
-      document.addEventListener('pointermove', onDocMove, {passive: true});
-      document.addEventListener('pointerup', onDocUp, {passive: true});
-
-      return () => {
-        clearHoldTimer();
-        link.removeEventListener('pointerdown', onLinkDown);
-        link.removeEventListener('pointermove', onLinkMove);
-        link.removeEventListener('pointerup', onLinkUp);
-        link.removeEventListener('pointercancel', onLinkCancel);
-        link.removeEventListener('contextmenu', onLinkUp);
-        window.removeEventListener('scroll', onScroll);
-        document.removeEventListener('pointerdown', onDocDown);
-        document.removeEventListener('pointermove', onDocMove);
-        document.removeEventListener('pointerup', onDocUp);
-      };
-    }
+    if (!canHover()) return retainTouchHighlight(link);
 
     const enter = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || !canHover()) return;
