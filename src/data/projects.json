@@ -4,7 +4,7 @@
     "title": "Line Follower and Maze Solver Robot",
     "status": "Live",
     "description": "High speed line follower and maze solver bot built for competitions, having won at national level",
-    "url": "https://github.com/l4vndr/C-Bot",
+    "url": "https://github.com/l4vndr/lfr-lms",
     "image": "/assets/projects/i2c-bot.webp",
     "imageAlt": "Line follower and maze solver robot on a competition track",
     "createdAt": "2024-09-26"
