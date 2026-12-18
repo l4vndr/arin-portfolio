@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {IconButton} from '@astryxdesign/core/IconButton';
+import {inertialScroll} from '../inertialScroll';
 import {FeatherIcon} from './FeatherIcon';
 
 const SHOW_AFTER_PX = 320;
@@ -22,13 +23,7 @@ export function BackToTop() {
   }
 
   function handleClick() {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+    inertialScroll.scrollTo(0);
   }
 
   return (

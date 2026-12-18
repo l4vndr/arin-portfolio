@@ -1,6 +1,7 @@
 import {useEffect} from 'react';
 import {Navigate, Route, Routes, useLocation} from 'react-router-dom';
 import {Shell} from './components/Shell';
+import {inertialScroll} from './inertialScroll';
 import {HomePage} from './pages/HomePage';
 import {ProjectsPage} from './pages/ProjectsPage';
 import {ToolsPage} from './pages/ToolsPage';
@@ -15,8 +16,12 @@ function RouteEffects() {
   const {pathname} = useLocation();
 
   useEffect(() => {
+    return inertialScroll.mount();
+  }, []);
+
+  useEffect(() => {
     document.title = PAGE_TITLES[pathname] ?? PAGE_TITLES['/'];
-    window.scrollTo(0, 0);
+    inertialScroll.scrollTo(0, {immediate: true});
   }, [pathname]);
 
   return null;
