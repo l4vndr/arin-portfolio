@@ -1191,6 +1191,46 @@ a:focus-visible {
   font-size: var(--portfolio-form-label-size);
 }
 
+@keyframes smooth-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.smooth-typing-control {
+  position: relative;
+}
+
+.smooth-typing-control.is-caret-active input,
+.smooth-typing-control.is-caret-active textarea {
+  caret-color: transparent;
+}
+
+.smooth-typing-control::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 2px;
+  height: var(--caret-height, 1.2em);
+  border-radius: 1px;
+  background-color: var(--portfolio-accent);
+  opacity: var(--caret-opacity, 0);
+  pointer-events: none;
+  transform: translate3d(var(--caret-x, 0px), var(--caret-y, 0px), 0);
+  transition: opacity 120ms ease-out;
+  content: '';
+}
+
+.smooth-typing-control.is-caret-active.is-caret-idle::after {
+  animation: smooth-caret-blink 1.06s ease-in-out infinite;
+}
+
 .contact-form__submit {
   justify-content: center;
   min-height: var(--portfolio-control-height);
@@ -1240,6 +1280,10 @@ a:focus-visible {
    --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .smooth-typing-control::after {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

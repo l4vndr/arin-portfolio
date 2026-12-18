@@ -3,6 +3,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
+import {useSmoothTyping} from '../hooks/useSmoothTyping';
 import {profile} from '../data/site';
 
 interface FormErrors {
@@ -19,6 +20,10 @@ export function ContactForm() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSent, setIsSent] = useState(false);
+
+  const nameRef = useSmoothTyping<HTMLInputElement>(name);
+  const emailRef = useSmoothTyping<HTMLInputElement>(email);
+  const messageRef = useSmoothTyping<HTMLTextAreaElement>(message);
 
   function clearError(field: keyof FormErrors) {
     setErrors(current => {
@@ -65,9 +70,11 @@ export function ContactForm() {
       autoComplete="off"
       noValidate>
       <TextInput
+        ref={nameRef}
         containerClassName="contact-form__field contact-form__field--name"
+        controlClassName="smooth-typing-control"
         label="Name"
-        placeholder="Your Name"
+        placeholder=" Your Name"
         value={name}
         onChange={value => {
           setName(value);
@@ -85,10 +92,15 @@ export function ContactForm() {
       />
 
       <TextInput
+        ref={emailRef}
         containerClassName="contact-form__field contact-form__field--email"
+        controlClassName="smooth-typing-control"
         label="Email"
-        type="email"
-        placeholder="Your@email.com"
+        type="text"
+        inputMode="email"
+        autoCapitalize="none"
+        hasAutoCorrect={false}
+        placeholder=" your@email.com"
         value={email}
         onChange={value => {
           setEmail(value);
@@ -106,9 +118,11 @@ export function ContactForm() {
       />
 
       <TextArea
+        ref={messageRef}
         containerClassName="contact-form__field contact-form__field--message"
+        controlClassName="smooth-typing-control"
         label="Message"
-        placeholder="Message"
+        placeholder=" Message"
         value={message}
         onChange={value => {
           setMessage(value);
