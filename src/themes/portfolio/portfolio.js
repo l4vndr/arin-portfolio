@@ -327,7 +327,7 @@ export const portfolioTheme = {
     "--portfolio-card-actions-gap": "22px",
     "--portfolio-thumb-size": "134px",
     "--portfolio-thumb-radius": "8px",
-    "--portfolio-tool-logo-size": "50px",
+    "--portfolio-tool-logo-size": "60px",
     "--portfolio-tool-logo-radius": "8px",
     "--portfolio-tool-columns-gap": "56px",
     "--portfolio-tool-rows-gap": "48px",

@@ -520,9 +520,18 @@ a:focus-visible {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.profile-card__action:hover,
-.profile-card__actions button:hover,
-.profile-card__actions a:hover {
+@media (hover: hover) and (pointer: fine) and (min-width: 1080px) {
+  .profile-card__action:hover,
+  .profile-card__actions button:hover,
+  .profile-card__actions a:hover {
+    color: var(--portfolio-accent-deep);
+    transform: translateY(-1px);
+  }
+}
+
+.profile-card__action:active,
+.profile-card__actions button:active,
+.profile-card__actions a:active {
   color: var(--portfolio-accent-deep);
   transform: translateY(-1px);
 }
@@ -733,7 +742,15 @@ a:focus-visible {
     color var(--duration-fast) var(--ease-standard);
 }
 
-.map-panel__open:hover {
+@media (hover: hover) and (pointer: fine) and (min-width: 1080px) {
+  .map-panel__open:hover {
+    border-color: var(--portfolio-border-strong);
+    background-color: var(--portfolio-surface-elevated);
+    color: var(--color-on-accent);
+  }
+}
+
+.map-panel__open:active {
   border-color: var(--portfolio-border-strong);
   background-color: var(--portfolio-surface-elevated);
   color: var(--color-on-accent);
@@ -775,7 +792,13 @@ a:focus-visible {
   border-bottom: 0;
 }
 
-.map-panel .maplibregl-ctrl-group button:hover {
+@media (hover: hover) and (pointer: fine) and (min-width: 1080px) {
+  .map-panel .maplibregl-ctrl-group button:hover {
+    background-color: var(--portfolio-surface-elevated);
+  }
+}
+
+.map-panel .maplibregl-ctrl-group button:active {
   background-color: var(--portfolio-surface-elevated);
 }
 
@@ -824,37 +847,78 @@ a:focus-visible {
 .spring-link {
   position: relative;
   isolation: isolate;
+  display: block;
+  width: 100%;
+  background-color: var(--portfolio-bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 120ms ease-out;
   --hover-progress: 0;
 }
 
-.spring-link::before {
-  position: absolute;
-  z-index: -1;
-  inset: var(--portfolio-hover-card-inset);
-  border-radius: var(--radius-element);
-  background-color: var(--portfolio-hover-highlight);
-  opacity: var(--hover-progress);
+.spring-link * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.spring-link img {
   pointer-events: none;
-  content: '';
+  -webkit-user-drag: none;
+}
+
+.spring-link:active,
+.spring-link.is-active {
+  background-color: var(--portfolio-hover-highlight);
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1080px) {
+  .spring-link {
+    background-color: transparent;
+    transition: none;
+  }
+
+  .spring-link:active,
+  .spring-link.is-active {
+    background-color: transparent;
+  }
+
+  .spring-link::before {
+    position: absolute;
+    z-index: -1;
+    inset: var(--portfolio-hover-card-inset);
+    border-radius: inherit;
+    background-color: var(--portfolio-hover-highlight);
+    opacity: var(--hover-progress);
+    pointer-events: none;
+    content: '';
+  }
 }
 
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 5vw, 44px);
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .project-row {
+  padding: 16px;
+  border-radius: var(--radius-element);
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-row__content {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   gap: 18px;
   align-items: center;
-  border-radius: var(--radius-element);
-  color: inherit;
-  text-decoration: none;
+  width: 100%;
 }
 
 .project-row__thumb {
@@ -916,10 +980,14 @@ a:focus-visible {
 /* Tablet: text only, matching the reference's single-column layout */
 @media (min-width: 640px) and (max-width: 1079px) {
   .project-list {
-    gap: clamp(28px, 3.4vw, 40px);
+    gap: 12px;
   }
 
   .project-row {
+    padding: 16px 20px;
+  }
+
+  .project-row__content {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
@@ -941,7 +1009,16 @@ a:focus-visible {
 }
 
 @media (min-width: 1080px) {
+  .project-list {
+    gap: 44px;
+  }
+
   .project-row {
+    width: auto;
+    padding: 0;
+  }
+
+  .project-row__content {
     grid-template-columns: var(--portfolio-thumb-size) minmax(0, 1fr) auto;
     gap: 22px;
     align-items: start;
@@ -977,26 +1054,31 @@ a:focus-visible {
 .tool-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(38px, 9vw, 46px);
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tool-card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
+  padding: 14px 16px;
   border-radius: var(--radius-element);
   color: inherit;
   text-decoration: none;
 }
 
+.tool-card__content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
 .tool-card__logo {
   display: block;
   flex: none;
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   object-fit: cover;
   border-radius: var(--portfolio-tool-logo-radius);
 }
@@ -1009,7 +1091,7 @@ a:focus-visible {
 
 .tool-card__title {
   display: block;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.012em;
@@ -1031,10 +1113,14 @@ a:focus-visible {
 
 @media (min-width: 640px) and (max-width: 1079px) {
   .tool-grid {
-    gap: 36px;
+    gap: 14px;
   }
 
   .tool-card {
+    padding: 14px 18px;
+  }
+
+  .tool-card__content {
     gap: 20px;
   }
 
@@ -1063,6 +1149,11 @@ a:focus-visible {
   }
 
   .tool-card {
+    width: auto;
+    padding: 0;
+  }
+
+  .tool-card__content {
     gap: 16px;
   }
 
@@ -1072,7 +1163,7 @@ a:focus-visible {
   }
 
   .tool-card__title {
-    font-size: 1.375rem;
+    font-size: 1.5rem;
   }
 
   .tool-card__desc {
@@ -1136,7 +1227,13 @@ a:focus-visible {
   transition: color var(--duration-fast) var(--ease-standard);
 }
 
-.text-link:hover {
+@media (hover: hover) and (pointer: fine) and (min-width: 1080px) {
+  .text-link:hover {
+    color: var(--color-on-accent);
+  }
+}
+
+.text-link:active {
   color: var(--color-on-accent);
 }
 

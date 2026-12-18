@@ -19,30 +19,32 @@ export function ProjectList({items}: ProjectListProps) {
             rel="noopener noreferrer"
             translateX={10}
             translateY={-12}>
-            <img
-              className="project-row__thumb"
-              src={project.image}
-              alt={project.imageAlt}
-              width={100}
-              height={100}
-              loading="lazy"
-              decoding="async"
-            />
-            <Text as="span" className="project-row__body">
-              <Text as="span" className="project-row__title">
-                {project.title}
+            <Text as="span" type="inherit" className="project-row__content">
+              <img
+                className="project-row__thumb"
+                src={project.image}
+                alt={project.imageAlt}
+                width={100}
+                height={100}
+                loading="lazy"
+                decoding="async"
+              />
+              <Text as="span" className="project-row__body">
+                <Text as="span" className="project-row__title">
+                  {project.title}
+                </Text>
+                <Text as="span" className="project-row__desc">
+                  {project.description}
+                </Text>
               </Text>
-              <Text as="span" className="project-row__desc">
-                {project.description}
+              <FeatherIcon
+                name="arrow-up-right"
+                className="project-row__arrow"
+                isMask
+              />
+              <Text as="span" className="visually-hidden">
+                (opens in a new tab)
               </Text>
-            </Text>
-            <FeatherIcon
-              name="arrow-up-right"
-              className="project-row__arrow"
-              isMask
-            />
-            <Text as="span" className="visually-hidden">
-              (opens in a new tab)
             </Text>
           </SpringLink>
         </li>

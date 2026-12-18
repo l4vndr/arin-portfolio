@@ -111,7 +111,124 @@ export function SpringLink({
       frame = requestAnimationFrame(animate);
     };
 
-    const enter = () => setTarget(1);
+    const canHover = () =>
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      window.innerWidth >= 1080;
+
+    if (!canHover()) {
+      let downX = 0;
+      let downY = 0;
+      let moved = false;
+      let holdTimer: number | null = null;
+      let docDownX = 0;
+      let docDownY = 0;
+      let docMoved = false;
+
+      const clearHoldTimer = () => {
+        if (holdTimer !== null) {
+          window.clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+      };
+
+      const activate = () => {
+        document
+          .querySelectorAll('.spring-link.is-active')
+          .forEach(el => {
+            if (el !== link) el.classList.remove('is-active');
+          });
+        link.classList.add('is-active');
+      };
+
+      const onLinkDown = (event: PointerEvent) => {
+        downX = event.clientX;
+        downY = event.clientY;
+        moved = false;
+        clearHoldTimer();
+        holdTimer = window.setTimeout(() => {
+          holdTimer = null;
+          if (!moved) activate();
+        }, 80);
+      };
+
+      const onLinkMove = (event: PointerEvent) => {
+        if (Math.hypot(event.clientX - downX, event.clientY - downY) > 4) {
+          moved = true;
+          clearHoldTimer();
+        }
+      };
+
+      const onScroll = () => {
+        moved = true;
+        clearHoldTimer();
+      };
+
+      const onLinkUp = () => {
+        clearHoldTimer();
+        if (!moved) activate();
+      };
+
+      const onLinkCancel = () => {
+        clearHoldTimer();
+      };
+
+      const onDocDown = (event: PointerEvent) => {
+        docDownX = event.clientX;
+        docDownY = event.clientY;
+        docMoved = false;
+      };
+
+      const onDocMove = (event: PointerEvent) => {
+        if (
+          Math.hypot(event.clientX - docDownX, event.clientY - docDownY) > 8
+        ) {
+          docMoved = true;
+        }
+      };
+
+      const onDocUp = (event: PointerEvent) => {
+        if (docMoved) return;
+        if (
+          event.target instanceof Node &&
+          !link.contains(event.target)
+        ) {
+          link.classList.remove('is-active');
+        }
+      };
+
+      link.addEventListener('pointerdown', onLinkDown, {passive: true});
+      link.addEventListener('pointermove', onLinkMove, {passive: true});
+      link.addEventListener('pointerup', onLinkUp, {passive: true});
+      link.addEventListener('pointercancel', onLinkCancel, {passive: true});
+      link.addEventListener('contextmenu', onLinkUp, {passive: true});
+      window.addEventListener('scroll', onScroll, {passive: true});
+      document.addEventListener('pointerdown', onDocDown, {passive: true});
+      document.addEventListener('pointermove', onDocMove, {passive: true});
+      document.addEventListener('pointerup', onDocUp, {passive: true});
+
+      return () => {
+        clearHoldTimer();
+        link.removeEventListener('pointerdown', onLinkDown);
+        link.removeEventListener('pointermove', onLinkMove);
+        link.removeEventListener('pointerup', onLinkUp);
+        link.removeEventListener('pointercancel', onLinkCancel);
+        link.removeEventListener('contextmenu', onLinkUp);
+        window.removeEventListener('scroll', onScroll);
+        document.removeEventListener('pointerdown', onDocDown);
+        document.removeEventListener('pointermove', onDocMove);
+        document.removeEventListener('pointerup', onDocUp);
+      };
+    }
+
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !canHover()) return;
+      setTarget(1);
+    };
+
+    const focusIn = () => {
+      if (link.matches(':focus-visible')) setTarget(1);
+    };
+
     const leave = (event: PointerEvent | FocusEvent) => {
       const relatedTarget = event.relatedTarget;
       if (relatedTarget instanceof Node && link.contains(relatedTarget)) return;
@@ -120,13 +237,13 @@ export function SpringLink({
 
     link.addEventListener('pointerenter', enter);
     link.addEventListener('pointerleave', leave);
-    link.addEventListener('focusin', enter);
+    link.addEventListener('focusin', focusIn);
     link.addEventListener('focusout', leave);
 
     return () => {
       link.removeEventListener('pointerenter', enter);
       link.removeEventListener('pointerleave', leave);
-      link.removeEventListener('focusin', enter);
+      link.removeEventListener('focusin', focusIn);
       link.removeEventListener('focusout', leave);
       if (frame !== null) cancelAnimationFrame(frame);
     };

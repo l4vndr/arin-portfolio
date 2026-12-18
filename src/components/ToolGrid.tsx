@@ -16,25 +16,27 @@ export function ToolGrid({items}: ToolGridProps) {
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer">
-            <img
-              className="tool-card__logo"
-              src={tool.logo}
-              alt={tool.logoAlt}
-              width={52}
-              height={52}
-              loading="lazy"
-              decoding="async"
-            />
-            <Text as="span" className="tool-card__body">
-              <Text as="span" className="tool-card__title">
-                {tool.title}
+            <Text as="span" type="inherit" className="tool-card__content">
+              <img
+                className="tool-card__logo"
+                src={tool.logo}
+                alt={tool.logoAlt}
+                width={52}
+                height={52}
+                loading="lazy"
+                decoding="async"
+              />
+              <Text as="span" className="tool-card__body">
+                <Text as="span" className="tool-card__title">
+                  {tool.title}
+                </Text>
+                <Text as="span" className="tool-card__desc">
+                  {tool.description}
+                </Text>
               </Text>
-              <Text as="span" className="tool-card__desc">
-                {tool.description}
+              <Text as="span" className="visually-hidden">
+                (opens in a new tab)
               </Text>
-            </Text>
-            <Text as="span" className="visually-hidden">
-              (opens in a new tab)
             </Text>
           </SpringLink>
         </li>
